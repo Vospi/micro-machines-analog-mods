@@ -77,22 +77,15 @@ were identified by sending input to RetroPad ports 0 and 1 separately:
 - Port 1 (raw input `0x800E`) changed the object at `0xA6FC` and heading
   `0xA740`.
 
-The 1993 Smooth Angle hook checks `0xA612` and writes `0xA656`, so in 2P it is
-wired to the P2 car, not P1. With an XE-1AP on the port the hook reads, the
-heading test gave:
+The object mapping is valid: port 0 controls `A612/A656`, port 1 controls
+`A6FC/A740`.
 
-| Input | `A656` (P2 car) | `A740` (P1 car) |
-|---|---|---|
-| XE-1AP left | `0x8805` | `0x0006` |
-| XE-1AP half-left | `0x4C05` | `0x0006` |
-| XE-1AP right | `0xF105` | `0x0006` |
-| Pad left (P1 port) | `0x0006` | unchanged in this state |
-| Pad right (P1 port) | `0x0006` | unchanged in this state |
-
-The XE-1AP input changed `A656` smoothly and left `A740` untouched. P1 is
-therefore not modded in 2P; the 1993 port currently modifies P2 (and the
-hook's input source is the P1 controller port). In single-player the same
-object `0xA612` is the player car, which is why the mod works there.
+However, in the user's real 2P race state the 1993 Smooth Angle hook is not
+called: the 1P input routine at `0x00627C` is not part of the 2P input path.
+With both ports set to XE-1AP, `A656/A740` stayed at `0x0006` and the
+`800C/800D` flags stayed zero. An earlier forced-`8052` start-line test could
+change `A656`, but that is not a live 2P race. 1993 2P analog support still
+needs a 2P-specific input hook.
 
 ### Two-player test (Military Smooth Angle)
 

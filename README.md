@@ -155,13 +155,11 @@ and keeps the original digital steering as a fallback.
 
 ## Known limitations
 
-- **1993 Smooth Angle is wired to the P2 car in 2P.** In single-player the
-  player object is `0xA612` (`A656`). In the 2P Head-to-Head mode the game
-  assigns P1 to `0xA6FC` (`A740`) and P2 to `0xA612` (`A656`). The 1993 hook
-  checks `0xA612` and writes `A656`, so in 2P it modifies P2, not P1. A live
-  2P test confirmed this: XE-1AP input changed `A656` and left `A740`
-  unchanged. P1 keeps the original digital steering in 2P. This is a known 2P
-  limitation/bug of the 1993 port.
+- **1993 2P analog is not active.** The existing hook is called from the 1P
+  input routine at `0x00627C`; the 2P input path does not call that routine.
+  In a live 2P test the digital pad updated `A656/A740`, but XE-1AP produced
+  no change and the `800C/800D` flags stayed zero. A 2P-specific input hook
+  still needs to be found and added.
 - **Military 2P:** The P1-only patch writes `D07A/D08A`. The new
   **Smooth Angle 2P** variant adds a second hook that reads the second XE-1AP
   and writes the second car's 10-bit angle (`D07C/D08C`). Live test in a real
