@@ -161,6 +161,22 @@ screen, so the state must match the patched ROM.
 The two channels are independent and the game stays stable. This is the tested
 MM2 2P build (`micro-machines-2-jcart-smooth-angle-2p.ips`).
 
+### Two-player test (Military Smooth Shots 2P)
+
+The Smooth Shots 2P build combines the two-channel steering hook with the
+existing weapon and shell hooks. A live 2P input test gave:
+
+| Input | `D07A` | `D08C` | Result |
+|---|---|---|---|
+| port 0 left | `0x1C03` | `0x1C00` | first car turns |
+| port 0 right | `0xE300` | `0x1D00` | first car turns |
+| port 1 left | `0x0000` | `0x4001` | second car turns |
+| port 1 right | `0x0000` | `0x0400` | second car turns |
+
+Both steering channels work and the game stays stable. The weapon and shell
+hooks are the existing 1P hooks; player 2's projectile angle has not been
+separately verified.
+
 ## Notes
 
 - The car sprite remains 32-direction. The patches change the movement angle,

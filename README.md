@@ -16,6 +16,7 @@ the movement/steering angle, not the artwork.
 | Micro Machines - Military (Europe) (J-Cart) | 1 MB | [`micro-machines-military-smooth-angle.ips`](patches/micro-machines-military-smooth-angle.ips) | 1 MB |
 | Micro Machines - Military (Europe) (J-Cart) | 1 MB | [`micro-machines-military-smooth-angle-2p.ips`](patches/micro-machines-military-smooth-angle-2p.ips) | 1 MB |
 | Micro Machines - Military (Europe) (J-Cart) | 1 MB | [`micro-machines-military-smooth-angle-smooth-shots.ips`](patches/micro-machines-military-smooth-angle-smooth-shots.ips) | 1 MB |
+| Micro Machines - Military (Europe) (J-Cart) | 1 MB | [`micro-machines-military-smooth-angle-smooth-shots-2p.ips`](patches/micro-machines-military-smooth-angle-smooth-shots-2p.ips) | 1 MB |
 | Micro Machines - Turbo Tournament 96 (Europe) (Rev 1) (J-Cart) | 1 MB | [`micro-machines-tt96-rev1-smooth-angle.ips`](patches/micro-machines-tt96-rev1-smooth-angle.ips) | 1 MB |
 | Micro Machines - Turbo Tournament 96 (Europe) (Rev 1) (J-Cart) | 1 MB | [`micro-machines-tt96-rev1-smooth-angle-2p.ips`](patches/micro-machines-tt96-rev1-smooth-angle-2p.ips) | 1 MB |
 | Micro Machines 2 - Turbo Tournament (Europe) (J-Cart) | 1 MB | [`micro-machines-2-jcart-smooth-angle.ips`](patches/micro-machines-2-jcart-smooth-angle.ips) | 2 MB |
@@ -175,6 +176,10 @@ and keeps the original digital steering as a fallback.
   `D88C`, and the game stayed stable. Important: create the 2P state with the
   2 MB patched ROM; loading a 1 MB state into the 2 MB build produced a black
   screen.
+- **Military Smooth Shots 2P:** The 2P variant adds the second steering
+  channel (`D08C`) and live-tests both cars. The weapon/shell hooks are still
+  the existing 1P hooks; player 2's projectile angle has not been separately
+  verified.
 - **Smooth Shots is player-1 only in the tested build.** The shell hook handles
   the first shell table (`0xEDA0`). Player 2's shot direction is not handled by
   the hook and should be considered unchanged.

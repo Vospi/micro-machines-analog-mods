@@ -55,6 +55,15 @@ MODS = [
         "patched_sha256": "2072728981f6132d29ecaf4da280533a086bd3a6217feab8a24b96354f4087b5",
     },
     {
+        "name": "Micro Machines - Military (Europe) (J-Cart) - Smooth Angle + Smooth Shots 2P",
+        "patch": "micro-machines-military-smooth-angle-smooth-shots-2p.ips",
+        "rom": "Micro Machines - Military (Europe) (J-Cart).md",
+        "size": 1048576,
+        "crc32": "B3ABB15E",
+        "sha256": "43e68f99620bb3dd0ff3b28d232ae43c5b6489716c4cde09725ab4b71704937e",
+        "patched_sha256": "651d5108622052b5cdb9941237198ef1b91d23d579cec2bc5e85818dc25b6944",
+    },
+    {
         "name": "Micro Machines - Turbo Tournament 96 (Europe) (Rev 1) (J-Cart) - Smooth Angle",
         "patch": "micro-machines-tt96-rev1-smooth-angle.ips",
         "rom": "Micro Machines - Turbo Tournament 96 (Europe) (Rev 1) (J-Cart).md",
