@@ -64,6 +64,15 @@ MODS = [
         "patched_sha256": "72adc1146fedc74bbfb337aa6a738732780d35e10993ca955ab7795cc1f82b80",
     },
     {
+        "name": "Micro Machines - Turbo Tournament 96 (Europe) (Rev 1) (J-Cart) - Smooth Angle 2P",
+        "patch": "micro-machines-tt96-rev1-smooth-angle-2p.ips",
+        "rom": "Micro Machines - Turbo Tournament 96 (Europe) (Rev 1) (J-Cart).md",
+        "size": 1048576,
+        "crc32": "23319D0D",
+        "sha256": "77ff023aa9f88aeb1605d3060b1331b816752b12b64ff2fe95d4a9f3c5dff946",
+        "patched_sha256": "6dc5a763347bfddcc125331dd0b6298bafa2169355dd3ba4723053842aecb0b4",
+    },
+    {
         "name": "Micro Machines 2 - Turbo Tournament (Europe) (J-Cart) - Smooth Angle",
         "patch": "micro-machines-2-jcart-smooth-angle.ips",
         "rom": "Micro Machines 2 - Turbo Tournament (Europe) (J-Cart).md",

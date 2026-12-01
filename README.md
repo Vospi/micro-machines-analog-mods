@@ -17,6 +17,7 @@ the movement/steering angle, not the artwork.
 | Micro Machines - Military (Europe) (J-Cart) | 1 MB | [`micro-machines-military-smooth-angle-2p.ips`](patches/micro-machines-military-smooth-angle-2p.ips) | 1 MB |
 | Micro Machines - Military (Europe) (J-Cart) | 1 MB | [`micro-machines-military-smooth-angle-smooth-shots.ips`](patches/micro-machines-military-smooth-angle-smooth-shots.ips) | 1 MB |
 | Micro Machines - Turbo Tournament 96 (Europe) (Rev 1) (J-Cart) | 1 MB | [`micro-machines-tt96-rev1-smooth-angle.ips`](patches/micro-machines-tt96-rev1-smooth-angle.ips) | 1 MB |
+| Micro Machines - Turbo Tournament 96 (Europe) (Rev 1) (J-Cart) | 1 MB | [`micro-machines-tt96-rev1-smooth-angle-2p.ips`](patches/micro-machines-tt96-rev1-smooth-angle-2p.ips) | 1 MB |
 | Micro Machines 2 - Turbo Tournament (Europe) (J-Cart) | 1 MB | [`micro-machines-2-jcart-smooth-angle.ips`](patches/micro-machines-2-jcart-smooth-angle.ips) | 2 MB |
 
 Use only the exact ROM revisions listed above. The patches check the original
@@ -164,9 +165,12 @@ and keeps the original digital steering as a fallback.
   and writes the second car's 10-bit angle (`D07C/D08C`). Live test in a real
   2P race: port 0 XE changed `D07A`, port 1 XE changed `D08C`, and both tanks
   responded; the game did not crash. The P1-only patch remains for 1P use.
-- **TT96/MM2** use the same style of P1 angle hook (`D07A/D08A`; MM2
-  `D87A/D88A`) but have not been live-tested in 2P. P2 is expected to keep the
-  original digital steering.
+- **TT96 2P:** The Smooth Angle 2P variant adds a second hook for the second
+  car (`D07C/D08C`). Live test with two XE-1AP devices: port 0 changed `D07A`,
+  port 1 changed `D08C`, and the game stayed stable. The P1-only patch remains
+  for 1P use.
+- **MM2** uses the same style of P1 angle hook (`D87A/D88A`) but has not been
+  live-tested in 2P. P2 is expected to keep the original digital steering.
 - **Smooth Shots is player-1 only in the tested build.** The shell hook handles
   the first shell table (`0xEDA0`). Player 2's shot direction is not handled by
   the hook and should be considered unchanged.

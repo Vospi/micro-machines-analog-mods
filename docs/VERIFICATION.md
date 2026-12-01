@@ -126,6 +126,23 @@ second XE-1AP (`A10007/A10005`) and writes the second car's 10-bit angle
 The two channels are independent, both tanks respond, and the game does not
 crash. This is the tested 2P build. The P1-only patch remains for 1P use.
 
+### Two-player test (TT96 Smooth Angle)
+
+A real 2P race was started in Micro Machines - Turbo Tournament 96 (Rev 1):
+`2 Player -> Single Race -> two drivers -> race`. The race shows two cars and
+the LAPS counter. The saved state was paused; it was unpaused with Start before
+the input test.
+
+| Input | `D07A` | `D08C` | Result |
+|---|---|---|---|
+| port 0 left | `0xBD02` | `0x2D00` | first car turns |
+| port 0 right | `0x2301` | `0x2D00` | first car turns |
+| port 1 left | `0x0000` | `0xA001` | second car turns |
+| port 1 right | `0x0000` | `0x0400` | second car turns |
+
+The two channels are independent and the game stays stable. This is the tested
+TT96 2P build (`micro-machines-tt96-rev1-smooth-angle-2p.ips`).
+
 ## Notes
 
 - The car sprite remains 32-direction. The patches change the movement angle,
