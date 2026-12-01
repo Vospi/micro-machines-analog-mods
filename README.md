@@ -1,9 +1,9 @@
 # Micro Machines — Analog & Smooth Angle Mods
 
 IPS patches for several **Sega Genesis / Mega Drive** Micro Machines games.
-They add smooth 10-bit analog steering and, for one Military variant, make the
-fired projectile follow the car's driving angle instead of the original
-32-direction muzzle table.
+They add smooth 10-bit analog steering and, in the Military Smooth Shots
+variants, make the player-1 fired projectile follow the car's driving angle
+instead of the original 32-direction muzzle table.
 
 The car sprite still uses the original 32-direction frames. The patches change
 the movement/steering angle, not the artwork.
@@ -13,6 +13,7 @@ the movement/steering angle, not the artwork.
 | Game | Original ROM | Patch | Output |
 |---|---|---|---|
 | Micro Machines (Europe, 1993) | 512 KB | [`micro-machines-1993-smooth-angle.ips`](patches/micro-machines-1993-smooth-angle.ips) | 1 MB |
+| Micro Machines (Europe, 1993) | 512 KB | [`micro-machines-1993-smooth-angle-2p.ips`](patches/micro-machines-1993-smooth-angle-2p.ips) | 1 MB |
 | Micro Machines - Military (Europe) (J-Cart) | 1 MB | [`micro-machines-military-smooth-angle.ips`](patches/micro-machines-military-smooth-angle.ips) | 1 MB |
 | Micro Machines - Military (Europe) (J-Cart) | 1 MB | [`micro-machines-military-smooth-angle-2p.ips`](patches/micro-machines-military-smooth-angle-2p.ips) | 1 MB |
 | Micro Machines - Military (Europe) (J-Cart) | 1 MB | [`micro-machines-military-smooth-angle-smooth-shots.ips`](patches/micro-machines-military-smooth-angle-smooth-shots.ips) | 1 MB |
@@ -36,34 +37,38 @@ full turn, about 0.35 degrees per step). The original digital controls move
 this angle in large steps, while the sprite is drawn from a 32-frame table.
 
 The Smooth Angle hook reads an **XE-1AP analog controller** during VBlank and
-adds a small delta to player 1's 10-bit angle every frame. The result is smooth
-movement and steering while the original 32-direction sprite is preserved.
+adds a small delta to the controlled car's 10-bit angle every frame. The result
+is smooth movement and steering while the original 32-direction sprite is
+preserved.
 
-- In single-player, the mod applies to the player car. Two-player behavior is
-  version-specific; see [Known limitations](#known-limitations).
-- The Military **Smooth Angle 2P** variant adds a second analog channel for
-  player 2. Both players can use an XE-1AP; the P1-only Military patch remains
-  available if you do not need 2P analog steering.
-- A standard 3-button pad still works. Without an XE-1AP the game uses its
-  original digital controls; the analog smoothing is simply not active.
+- In single-player, the mod applies to the player car.
+- The **Smooth Angle 2P** variants add a second analog channel. Both players
+  can use an XE-1AP; the P1-only patches remain available if you do not need
+  2P analog steering. The 1993 variant was verified with two XE-1AP devices
+  on a genuine live 2P race: controller port 1 drives the first car,
+  controller port 2 drives the second car, and the channels are independent.
+- A standard 3-button pad still works with the single-player patches. Without
+  an XE-1AP the game uses its original digital controls; the analog smoothing
+  is simply not active.
 - Gas, brake, weapons and menus are unchanged.
 
-### Smooth Shots (Military variant only)
+### Smooth Shots (Military variants)
 
 In the normal game the visible shell uses a 32-direction muzzle table, so it
 can fly in a direction that does not match the car's actual 10-bit angle.
 
-The **Smooth Angle + Smooth Shots** variant also hooks the weapon routine and
-recomputes the muzzle vector `D702/D706` from the shooter's 10-bit angle
+The **Smooth Angle + Smooth Shots** variants also hook the weapon routine and
+recompute the muzzle vector `D702/D706` from the shooter's 10-bit angle
 `D08A`, using the game's own sine table (`0x043B64`) and 10-bit velocity
 routine (`0x04AAF6`). The visible player shell table at `0xEDA0` receives
 `EDA6 = D08A` on its first frame. The shell now follows the car's angle instead
 of the old 32-step muzzle direction.
 
-This is a player-1 mod in the tested build. The shell hook handles the first
-player shell table (`0xEDA0`); player 2's projectile behavior has not been
-tested and should be considered unchanged. The Battle Arena's scripted missile
-hazards are a separate projectile system and are not changed for any player.
+The shell hook is player-1 only: it handles the first player shell table
+(`0xEDA0`). The 2P steering variant adds the second steering channel, but
+player 2's projectile behavior has not been tested and should be considered
+unchanged. The Battle Arena's scripted missile hazards are a separate
+projectile system and are not changed for any player.
 
 ## Requirements
 
@@ -73,7 +78,9 @@ hazards are a separate projectile system and are not changed for any player.
 - For analog steering: an XE-1AP controller, or an emulator/core that exposes
   an **MD XE-1AP** device. In RetroArch with Genesis Plus GX:
   `Quick Menu -> Controls -> Port 1 Controls -> Device Type = MD XE-1AP`, then
-  bind the analog stick. The standard pad remains usable.
+  bind the analog stick. For a 2P variant, set **Port 2 Controls** to
+  **MD XE-1AP** as well. The standard pad remains usable with the
+  single-player patches.
 - The games themselves are not included. See [Legal](#legal).
 
 ## How to apply a patch
@@ -125,7 +132,7 @@ The sources are in [`source/`](source/); build notes are in
 
 | Game | Input hook | Hook code | Notes |
 |---|---|---|---|
-| Micro Machines 1993 | `0x001ED6`, `0x00627C` | `0x080000`, `0x080100`, `0x080200` | Separate 1993 input routine |
+| Micro Machines 1993 | `0x001ED6`, `0x00627C` | `0x080000`, `0x080100`, `0x080200` (1P); `0x080300` added in 2P | Separate 1993 input routine; 2P reads both controller ports |
 | Military | `0x007421` | `0x0E3DE4` | later engine |
 | TT96 Rev 1 | `0x007963` | `0x0FFB20` | later engine |
 | MM2 J-Cart | `0x0041AD` | `0x100000` | later engine, `D87A/D88A` angle pair |
@@ -141,11 +148,16 @@ first, then samples the XE-1AP. If the XE-1AP is not present, it returns to the
 original digital input path. The 1993 hook uses a separate VBlank input routine
 and keeps the original digital steering as a fallback.
 
+The 1993 2P variant maps the first car to `A612/A656` and the second car to
+`A6FC/A740`. Bit 11 of each angle word is used as a per-frame "XE active"
+marker; the real 10-bit angle is `value & 0x7FF`. This avoids touching the
+game's RAM flags, which are reused in 2P mode.
+
 ## Compatibility and testing
 
 - Tested with Genesis Plus GX in RetroArch using the original ROMs listed
   above.
-- All five IPS patches were applied to their originals and the results match
+- All ten IPS patches were applied to their originals and the results match
   the tested patched ROMs byte-for-byte.
 - The Military Smooth Shots shell was tested from a savestate: the original
   shell flew straight up, while the patched shell followed the car's 10-bit
@@ -155,32 +167,34 @@ and keeps the original digital steering as a fallback.
 
 ## Known limitations
 
-- **1993 2P analog is not active.** The existing hook is called from the 1P
-  input routine at `0x00627C`; the 2P input path does not call that routine.
-  In a live 2P test the digital pad updated `A656/A740`, but XE-1AP produced
-  no change and the `800C/800D` flags stayed zero. A 2P-specific input hook
-  still needs to be found and added.
+- **1993 2P:** The **Smooth Angle 2P** variant was verified on a genuine live
+  2P race with two XE-1AP devices. Controller port 1 drives the first car
+  (`A612/A656`), controller port 2 drives the second car (`A6FC/A740`); both
+  channels are independent and the cars followed different paths. The test
+  used XE-1AP on both ports; digital-pad steering with this specific 2P
+  variant was not separately verified. The P1-only patch remains for 1P use.
 - **Military 2P:** The P1-only patch writes `D07A/D08A`. The new
   **Smooth Angle 2P** variant adds a second hook that reads the second XE-1AP
   and writes the second car's 10-bit angle (`D07C/D08C`). Live test in a real
-  2P race: port 0 XE changed `D07A`, port 1 XE changed `D08C`, and both tanks
-  responded; the game did not crash. The P1-only patch remains for 1P use.
+  2P race: controller port 1 XE changed `D07A`, controller port 2 XE changed
+  `D08C`, and both tanks responded; the game did not crash. The P1-only patch
+  remains for 1P use.
 - **TT96 2P:** The Smooth Angle 2P variant adds a second hook for the second
-  car (`D07C/D08C`). Live test with two XE-1AP devices: port 0 changed `D07A`,
-  port 1 changed `D08C`, and the game stayed stable. The P1-only patch remains
-  for 1P use.
+  car (`D07C/D08C`). Live test with two XE-1AP devices: controller port 1
+  changed `D07A`, controller port 2 changed `D08C`, and the game stayed stable.
+  The P1-only patch remains for 1P use.
 - **MM2 2P:** The Smooth Angle 2P variant adds a second hook (`D87C/D88C`).
-  Live test with two XE-1AP devices: port 0 changed `D87A`, port 1 changed
-  `D88C`, and the game stayed stable. Important: create the 2P state with the
-  2 MB patched ROM; loading a 1 MB state into the 2 MB build produced a black
-  screen.
+  Live test with two XE-1AP devices: controller port 1 changed `D87A`,
+  controller port 2 changed `D88C`, and the game stayed stable. Important:
+  create the 2P state with the 2 MB patched ROM; loading a 1 MB state into the
+  2 MB build produced a black screen.
 - **Military Smooth Shots 2P:** The 2P variant adds the second steering
-  channel (`D08C`) and live-tests both cars. The weapon/shell hooks are still
-  the existing 1P hooks; player 2's projectile angle has not been separately
-  verified.
-- **Smooth Shots is player-1 only in the tested build.** The shell hook handles
-  the first shell table (`0xEDA0`). Player 2's shot direction is not handled by
-  the hook and should be considered unchanged.
+  channel (`D08C`) and both cars were live-tested. The weapon/shell hooks are
+  still the existing 1P hooks; player 2's projectile angle has not been
+  separately verified.
+- **The Smooth Shots shell hook is player-1 only.** It handles the first shell
+  table (`0xEDA0`). Player 2's shot direction is not handled by the hook and
+  should be considered unchanged.
 - **Battle Arena missile hazards are unchanged.** They are a separate scripted
   projectile system, not the vehicle weapon routine.
 

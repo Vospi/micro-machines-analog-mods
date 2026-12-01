@@ -28,6 +28,15 @@ MODS = [
         "patched_sha256": "b449d1be9884eaa9eaed8ebe59518b268e56608accd644ad78e799dd9074cdbb",
     },
     {
+        "name": "Micro Machines (Europe) - Smooth Angle 2P",
+        "patch": "micro-machines-1993-smooth-angle-2p.ips",
+        "rom": "Micro Machines (Europe).md",
+        "size": 524288,
+        "crc32": "7FFBD1AD",
+        "sha256": "94175221fec37f1901d14dbcb821e8aa5d4bf22257994dfb2cc284f8974b00b3",
+        "patched_sha256": "f485021910e8901297d68ccab74281a4e083eaf57116c7906fbc577dbd2984fd",
+    },
+    {
         "name": "Micro Machines - Military (Europe) (J-Cart) - Smooth Angle",
         "patch": "micro-machines-military-smooth-angle.ips",
         "rom": "Micro Machines - Military (Europe) (J-Cart).md",

@@ -21,6 +21,7 @@ intended ROM offset.
 | Source | Game | `org` | Hook/call site |
 |---|---|---|---|
 | `source/mm1_smooth_angle.s` | Micro Machines 1993 | `$080000`, `$080100`, `$080200` | `0x001ED6`, `0x00627C` |
+| `source/mm1_smooth_angle_2p.s` | Micro Machines 1993 2P | `$080000`, `$080100`, `$080200`, `$080300` | `0x001ED6`, `0x00627C` |
 | `source/tt96_smooth_angle.s` | TT96 Rev 1 | `$0FFB20` | `jump at 0x007960` |
 | `source/military_smooth_angle.s` | Military | `$0E3DE4` | `jump at 0x00741E` |
 | `source/mm2_smooth_angle.s` | MM2 J-Cart | `$100000` | `jump at 0x0041AA` |
@@ -32,6 +33,7 @@ Assemble all sources:
 ```sh
 mkdir -p build
 vasmm68k_mot -Fbin -o build/mm1_smooth_angle.bin      source/mm1_smooth_angle.s
+vasmm68k_mot -Fbin -o build/mm1_smooth_angle_2p.bin   source/mm1_smooth_angle_2p.s
 vasmm68k_mot -Fbin -o build/tt96_smooth_angle.bin     source/tt96_smooth_angle.s
 vasmm68k_mot -Fbin -o build/military_smooth_angle.bin source/military_smooth_angle.s
 vasmm68k_mot -Fbin -o build/mm2_smooth_angle.bin      source/mm2_smooth_angle.s
@@ -46,6 +48,16 @@ vasmm68k_mot -Fbin -o build/military_shell_angle.bin  source/military_shell_angl
 1. Write `mm1_smooth_angle.bin` at ROM offset `0x080000`.
 2. At `0x001ED6`, write `4E F9 00 08 00 00` (`jmp $080000`).
 3. At `0x00627C`, write `4E F9 00 08 01 00` (`jmp $080100`).
+
+### Micro Machines 1993 2P
+
+1. Write `mm1_smooth_angle_2p.bin` at ROM offset `0x080000`.
+2. At `0x001ED6`, write `4E F9 00 08 00 00` (`jmp $080000`).
+3. At `0x00627C`, write `4E F9 00 08 01 00` (`jmp $080100`).
+
+The 2P build reads the first XE-1AP through `$A10009/$A10003` and the second
+through `$A1000B/$A10005`. Bit 11 of the angle word is a per-frame XE marker;
+the 10-bit angle is `word & 0x7FF`.
 
 ### Military
 
@@ -98,5 +110,5 @@ the original file.
 
 After applying the hooks, run the repository verifier with the patched ROMs
 renamed to the expected names, or compare the patched SHA-256 with
-[`VERIFICATION.md`](VERIFICATION.md). The five patches in `patches/` are the
+[`VERIFICATION.md`](VERIFICATION.md). The ten patches in `patches/` are the
 reference outputs.

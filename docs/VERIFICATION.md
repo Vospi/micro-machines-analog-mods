@@ -4,7 +4,7 @@
 
 For every patch, the original ROM was read, its size/CRC32/SHA-256 were
 recorded, the IPS file was applied in memory, and the resulting SHA-256 was
-compared with the tested patched ROM. All five patches produced the expected
+compared with the tested patched ROM. All ten patches produced the expected
 output byte-for-byte.
 
 Run the same check with:
@@ -30,10 +30,15 @@ your dump to match, or edit the `rom` field in `tools/verify_patches.py`.
 | Patch | Output size | Output SHA-256 |
 |---|---|---|
 | `micro-machines-1993-smooth-angle.ips` | 1048576 | `b449d1be9884eaa9eaed8ebe59518b268e56608accd644ad78e799dd9074cdbb` |
+| `micro-machines-1993-smooth-angle-2p.ips` | 1048576 | `f485021910e8901297d68ccab74281a4e083eaf57116c7906fbc577dbd2984fd` |
 | `micro-machines-military-smooth-angle.ips` | 1048576 | `19df465afa8cee7a33e587c1d6ae7339f47a7e4b9aa2433be88081132f9d50fb` |
+| `micro-machines-military-smooth-angle-2p.ips` | 1048576 | `356b5aca9d0cbc9c38ac8aae2af23bd21204e86ebf256be72c0a57c284409896` |
 | `micro-machines-military-smooth-angle-smooth-shots.ips` | 1048576 | `2072728981f6132d29ecaf4da280533a086bd3a6217feab8a24b96354f4087b5` |
+| `micro-machines-military-smooth-angle-smooth-shots-2p.ips` | 1048576 | `651d5108622052b5cdb9941237198ef1b91d23d579cec2bc5e85818dc25b6944` |
 | `micro-machines-tt96-rev1-smooth-angle.ips` | 1048576 | `72adc1146fedc74bbfb337aa6a738732780d35e10993ca955ab7795cc1f82b80` |
+| `micro-machines-tt96-rev1-smooth-angle-2p.ips` | 1048576 | `6dc5a763347bfddcc125331dd0b6298bafa2169355dd3ba4723053842aecb0b4` |
 | `micro-machines-2-jcart-smooth-angle.ips` | 2097152 | `bb06645bbc927c9969a6edd01974a29dc266a6249499b78c393087d0cea81bd9` |
+| `micro-machines-2-jcart-smooth-angle-2p.ips` | 2097152 | `c442e8a6027b76a7c0def1a7fd6ad0832a8233e259a05bcc3bc102bc60ffa6ec` |
 
 ## In-game checks
 
@@ -66,26 +71,37 @@ The weapon vector path was also checked independently by calling the real
 weapon routine with `D08A=0x0280`; it produced `D702/D706 = FFFFB8E3/FFFFE5E3`
 (-7240/-7195), matching the game's 10-bit sine calculation.
 
-### Two-player test (1993 Smooth Angle)
+### Two-player test (1993 Smooth Angle 2P)
 
-A real 2P "Head to Head" race was started in Micro Machines (Europe) 1993
-(Tournament, Single Race, both characters selected). The two player objects
-were identified by sending input to RetroPad ports 0 and 1 separately:
+The 2P hook was traced in a genuine live 2P "Head to Head" race state. The
+game calls the controller routine at `0x006260`; in the live state the return
+addresses are `0x00626C/0x006278`, and the routine reaches the vector at
+`0x00627C` every frame. An earlier note that the 2P path bypassed `0x00627C`
+was wrong: the 1P build was skipping itself because it gates on
+`$8052 != 0`, and the live 2P state has `$8052 = 0`.
 
-- Port 0 (raw input `0x800F`) changed the object at `0xA612` and heading
-  `0xA656`.
-- Port 1 (raw input `0x800E`) changed the object at `0xA6FC` and heading
-  `0xA740`.
+Input mapping was confirmed with standard pads on RetroPad ports 0 and 1
+(RetroPad port 0 is controller port 1; RetroPad port 1 is controller port 2):
 
-The object mapping is valid: port 0 controls `A612/A656`, port 1 controls
-`A6FC/A740`.
+- port 0 changed the car at `0xA612` and heading `0xA656`;
+- port 1 changed the car at `0xA6FC` and heading `0xA740`.
 
-However, in the user's real 2P race state the 1993 Smooth Angle hook is not
-called: the 1P input routine at `0x00627C` is not part of the 2P input path.
-With both ports set to XE-1AP, `A656/A740` stayed at `0x0006` and the
-`800C/800D` flags stayed zero. An earlier forced-`8052` start-line test could
-change `A656`, but that is not a live 2P race. 1993 2P analog support still
-needs a 2P-specific input hook.
+The 2P patch (`micro-machines-1993-smooth-angle-2p.ips`) has no mode gate and
+uses bit 11 of the angle word as a per-frame XE marker. With both ports set to
+XE-1AP on the live 2P state, the 10-bit angles (`word & 0x7FF`) were:
+
+| Input | `A656` | `A740` | Result |
+|---|---|---|---|
+| center | `0x0600` | `0x0600` | both cars straight |
+| port 0 left | `0x0510` | `0x0600` | first car turns |
+| port 0 right | `0x05D2` | `0x0600` | first car turns |
+| port 1 left | `0x0600` | `0x0510` | second car turns |
+| port 1 right | `0x0600` | `0x05D2` | second car turns |
+
+The two channels are independent; the car positions followed different paths,
+and screenshots from the live state show two cars with only the selected car
+turning. This is the tested 2P build. The state was created from the user's
+genuine 2P race, not the attract demo.
 
 ### Two-player test (Military Smooth Angle)
 
