@@ -35,8 +35,8 @@ The Smooth Angle hook reads an **XE-1AP analog controller** during VBlank and
 adds a small delta to player 1's 10-bit angle every frame. The result is smooth
 movement and steering while the original 32-direction sprite is preserved.
 
-- Player 1 only. Player 2 keeps the original digital steering; the mod does
-  not add analog smoothing for player 2.
+- In single-player, the mod applies to the player car. Two-player behavior is
+  version-specific; see [Known limitations](#known-limitations).
 - A standard 3-button pad still works. Without an XE-1AP the game uses its
   original digital controls; the analog smoothing is simply not active.
 - Gas, brake, weapons and menus are unchanged.
@@ -143,18 +143,19 @@ and keeps the original digital steering as a fallback.
 
 ## Known limitations
 
-- **Smooth Angle is player 1 only.** The 1993 hook checks the player-1 object
-  (`0xA612`) and the 16-bit hooks update only the player-1 angle pair
-  (`D07A/D08A`; `D87A/D88A` in MM2). Player 2 keeps the original digital
-  steering.
+- **1993 Smooth Angle is wired to the P2 car in 2P.** In single-player the
+  player object is `0xA612` (`A656`). In the 2P Head-to-Head mode the game
+  assigns P1 to `0xA6FC` (`A740`) and P2 to `0xA612` (`A656`). The 1993 hook
+  checks `0xA612` and writes `A656`, so in 2P it modifies P2, not P1. A live
+  2P test confirmed this: XE-1AP input changed `A656` and left `A740`
+  unchanged. P1 keeps the original digital steering in 2P. This is a known 2P
+  limitation/bug of the 1993 port.
+- **16-bit Smooth Angle ports** update `D07A/D08A` (the P1 angle pair) and
+  have not been live-tested in a 2P race. P2 is expected to keep the original
+  digital steering.
 - **Smooth Shots is player-1 only in the tested build.** The shell hook handles
   the first shell table (`0xEDA0`). Player 2's shot direction is not handled by
   the hook and should be considered unchanged.
-- **Two-player races were not part of the regression tests.** The steering
-  hooks write only player-1 variables by design, so player 2 is expected to
-  keep the original digital steering. The Smooth Shots weapon/shell path for
-  player 2 is unverified. Do not rely on the analog or Smooth Shots behavior
-  for player 2.
 - **Battle Arena missile hazards are unchanged.** They are a separate scripted
   projectile system, not the vehicle weapon routine.
 

@@ -66,6 +66,34 @@ The weapon vector path was also checked independently by calling the real
 weapon routine with `D08A=0x0280`; it produced `D702/D706 = FFFFB8E3/FFFFE5E3`
 (-7240/-7195), matching the game's 10-bit sine calculation.
 
+### Two-player test (1993 Smooth Angle)
+
+A real 2P "Head to Head" race was started in Micro Machines (Europe) 1993
+(Tournament, Single Race, both characters selected). The two player objects
+were identified by sending input to RetroPad ports 0 and 1 separately:
+
+- Port 0 (raw input `0x800F`) changed the object at `0xA612` and heading
+  `0xA656`.
+- Port 1 (raw input `0x800E`) changed the object at `0xA6FC` and heading
+  `0xA740`.
+
+The 1993 Smooth Angle hook checks `0xA612` and writes `0xA656`, so in 2P it is
+wired to the P2 car, not P1. With an XE-1AP on the port the hook reads, the
+heading test gave:
+
+| Input | `A656` (P2 car) | `A740` (P1 car) |
+|---|---|---|
+| XE-1AP left | `0x8805` | `0x0006` |
+| XE-1AP half-left | `0x4C05` | `0x0006` |
+| XE-1AP right | `0xF105` | `0x0006` |
+| Pad left (P1 port) | `0x0006` | unchanged in this state |
+| Pad right (P1 port) | `0x0006` | unchanged in this state |
+
+The XE-1AP input changed `A656` smoothly and left `A740` untouched. P1 is
+therefore not modded in 2P; the 1993 port currently modifies P2 (and the
+hook's input source is the P1 controller port). In single-player the same
+object `0xA612` is the player car, which is why the mod works there.
+
 ## Notes
 
 - The car sprite remains 32-direction. The patches change the movement angle,
