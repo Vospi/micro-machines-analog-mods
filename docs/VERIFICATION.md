@@ -143,6 +143,24 @@ the input test.
 The two channels are independent and the game stays stable. This is the tested
 TT96 2P build (`micro-machines-tt96-rev1-smooth-angle-2p.ips`).
 
+### Two-player test (MM2 Smooth Angle)
+
+A real 2P race was started in Micro Machines 2 - Turbo Tournament (J-Cart):
+`2 Player -> Single Race -> two drivers -> race`. The race shows two cars and
+the LAPS counter. The state was created with the 2 MB patched ROM; loading a
+state created from the 1 MB original into the 2 MB build produced a black
+screen, so the state must match the patched ROM.
+
+| Input | `D87A` | `D88C` | Result |
+|---|---|---|---|
+| port 0 left | `0xD002` | `0x1D00` | first car turns |
+| port 0 right | `0x1A01` | `0x1C00` | first car turns |
+| port 1 left | `0x0000` | `0x9C01` | second car turns |
+| port 1 right | `0x0000` | `0x0400` | second car turns |
+
+The two channels are independent and the game stays stable. This is the tested
+MM2 2P build (`micro-machines-2-jcart-smooth-angle-2p.ips`).
+
 ## Notes
 
 - The car sprite remains 32-direction. The patches change the movement angle,

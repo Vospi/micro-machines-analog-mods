@@ -19,6 +19,7 @@ the movement/steering angle, not the artwork.
 | Micro Machines - Turbo Tournament 96 (Europe) (Rev 1) (J-Cart) | 1 MB | [`micro-machines-tt96-rev1-smooth-angle.ips`](patches/micro-machines-tt96-rev1-smooth-angle.ips) | 1 MB |
 | Micro Machines - Turbo Tournament 96 (Europe) (Rev 1) (J-Cart) | 1 MB | [`micro-machines-tt96-rev1-smooth-angle-2p.ips`](patches/micro-machines-tt96-rev1-smooth-angle-2p.ips) | 1 MB |
 | Micro Machines 2 - Turbo Tournament (Europe) (J-Cart) | 1 MB | [`micro-machines-2-jcart-smooth-angle.ips`](patches/micro-machines-2-jcart-smooth-angle.ips) | 2 MB |
+| Micro Machines 2 - Turbo Tournament (Europe) (J-Cart) | 1 MB | [`micro-machines-2-jcart-smooth-angle-2p.ips`](patches/micro-machines-2-jcart-smooth-angle-2p.ips) | 2 MB |
 
 Use only the exact ROM revisions listed above. The patches check the original
 file size and are intended for the CRC32/SHA-256 values in
@@ -169,8 +170,11 @@ and keeps the original digital steering as a fallback.
   car (`D07C/D08C`). Live test with two XE-1AP devices: port 0 changed `D07A`,
   port 1 changed `D08C`, and the game stayed stable. The P1-only patch remains
   for 1P use.
-- **MM2** uses the same style of P1 angle hook (`D87A/D88A`) but has not been
-  live-tested in 2P. P2 is expected to keep the original digital steering.
+- **MM2 2P:** The Smooth Angle 2P variant adds a second hook (`D87C/D88C`).
+  Live test with two XE-1AP devices: port 0 changed `D87A`, port 1 changed
+  `D88C`, and the game stayed stable. Important: create the 2P state with the
+  2 MB patched ROM; loading a 1 MB state into the 2 MB build produced a black
+  screen.
 - **Smooth Shots is player-1 only in the tested build.** The shell hook handles
   the first shell table (`0xEDA0`). Player 2's shot direction is not handled by
   the hook and should be considered unchanged.

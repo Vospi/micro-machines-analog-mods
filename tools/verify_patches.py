@@ -81,6 +81,15 @@ MODS = [
         "sha256": "57fa3662f589929d180648090104f8c802894602a6f660755121cb44918f382c",
         "patched_sha256": "bb06645bbc927c9969a6edd01974a29dc266a6249499b78c393087d0cea81bd9",
     },
+    {
+        "name": "Micro Machines 2 - Turbo Tournament (Europe) (J-Cart) - Smooth Angle 2P",
+        "patch": "micro-machines-2-jcart-smooth-angle-2p.ips",
+        "rom": "Micro Machines 2 - Turbo Tournament (Europe) (J-Cart).md",
+        "size": 1048576,
+        "crc32": "42BFB7EB",
+        "sha256": "57fa3662f589929d180648090104f8c802894602a6f660755121cb44918f382c",
+        "patched_sha256": "c442e8a6027b76a7c0def1a7fd6ad0832a8233e259a05bcc3bc102bc60ffa6ec",
+    },
 ]
 
 
