@@ -119,12 +119,17 @@ The sources are in [`source/`](source/); build notes are in
 | Game | Input hook | Hook code | Notes |
 |---|---|---|---|
 | Micro Machines 1993 | `0x001ED6`, `0x00627C` | `0x080000`, `0x080100`, `0x080200` | Separate 1993 input routine |
-| Military | `0x007421` | `0x0E3DE4` | 16-bit engine |
-| TT96 Rev 1 | `0x007963` | `0x0FFB20` | 16-bit engine |
-| MM2 J-Cart | `0x0041AD` | `0x100000` | `D87A/D88A` angle pair |
-| Military Smooth Shots | `0x007421`, `0x049728` | `0x0E3DE4`, `0x0E4000`, `0x0E4200` | Weapon and shell hooks added |
+| Military | `0x007421` | `0x0E3DE4` | later engine |
+| TT96 Rev 1 | `0x007963` | `0x0FFB20` | later engine |
+| MM2 J-Cart | `0x0041AD` | `0x100000` | later engine, `D87A/D88A` angle pair |
+| Military Smooth Shots | `0x007421`, `0x049728` | `0x0E3DE4`, `0x0E4000`, `0x0E4200` | weapon and shell hooks added |
 
-The 16-bit hook reads the controller through the game's original input routine
+All games in this repository are Sega Genesis / Mega Drive (16-bit console)
+titles. "Later engine" above means the shared engine used by Military, TT96
+and MM2; the 1993 game uses a separate engine and a different input/object
+layout.
+
+The later-engine hook reads the controller through the game's original input routine
 first, then samples the XE-1AP. If the XE-1AP is not present, it returns to the
 original digital input path. The 1993 hook uses a separate VBlank input routine
 and keeps the original digital steering as a fallback.
@@ -150,9 +155,9 @@ and keeps the original digital steering as a fallback.
   2P test confirmed this: XE-1AP input changed `A656` and left `A740`
   unchanged. P1 keeps the original digital steering in 2P. This is a known 2P
   limitation/bug of the 1993 port.
-- **16-bit Smooth Angle ports** update `D07A/D08A` (the P1 angle pair) and
-  have not been live-tested in a 2P race. P2 is expected to keep the original
-  digital steering.
+- **Military/TT96/MM2 Smooth Angle ports** update `D07A/D08A` (the P1 angle
+  pair) and have not been live-tested in a 2P race. P2 is expected to keep the
+  original digital steering.
 - **Smooth Shots is player-1 only in the tested build.** The shell hook handles
   the first shell table (`0xEDA0`). Player 2's shot direction is not handled by
   the hook and should be considered unchanged.

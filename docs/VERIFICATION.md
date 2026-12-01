@@ -39,7 +39,7 @@ your dump to match, or edit the `rom` field in `tools/verify_patches.py`.
 
 ### Smooth Angle
 
-The 16-bit Smooth Angle hook was checked by holding the analog stick in a live
+The Military/TT96/MM2 Smooth Angle hook was checked by holding the analog stick in a live
 race. The 10-bit angle `D07A` advanced in small steps while the original
 32-direction sprite counter `D066` advanced in its normal steps. Half stick and
 full stick produced different turn rates, and the car's position changed,
