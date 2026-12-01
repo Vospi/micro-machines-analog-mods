@@ -73,3 +73,8 @@ weapon routine with `D08A=0x0280`; it produced `D702/D706 = FFFFB8E3/FFFFE5E3`
 - The XE-1AP analog input is player 1 only.
 - A standard 3-button pad remains functional; without an XE-1AP the game uses
   its original digital controls.
+- Two-player races were not part of these tests. The hooks write only
+  player-1 variables by design; player 2 is expected to keep the original
+  digital steering and projectile behavior, but this was not live-verified.
+- The Battle Arena's scripted missile hazards are a separate projectile system
+  and are not changed by these patches.

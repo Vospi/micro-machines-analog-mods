@@ -35,7 +35,8 @@ The Smooth Angle hook reads an **XE-1AP analog controller** during VBlank and
 adds a small delta to player 1's 10-bit angle every frame. The result is smooth
 movement and steering while the original 32-direction sprite is preserved.
 
-- Player 1 only.
+- Player 1 only. Player 2 keeps the original digital steering; the mod does
+  not add analog smoothing for player 2.
 - A standard 3-button pad still works. Without an XE-1AP the game uses its
   original digital controls; the analog smoothing is simply not active.
 - Gas, brake, weapons and menus are unchanged.
@@ -52,8 +53,10 @@ routine (`0x04AAF6`). The visible player shell table at `0xEDA0` receives
 `EDA6 = D08A` on its first frame. The shell now follows the car's angle instead
 of the old 32-step muzzle direction.
 
-This is still a player-1 mod. The Battle Arena's scripted missile hazards are a
-separate projectile system and are not changed.
+This is a player-1 mod in the tested build. The shell hook handles the first
+player shell table (`0xEDA0`); player 2's projectile behavior has not been
+tested and should be considered unchanged. The Battle Arena's scripted missile
+hazards are a separate projectile system and are not changed for any player.
 
 ## Requirements
 
@@ -137,6 +140,22 @@ and keeps the original digital steering as a fallback.
   angle (about 7 degrees in the test).
 - The car sprite remains 32-direction. A fully smooth sprite would require
   replacing the graphics and is outside the scope of these patches.
+
+## Known limitations
+
+- **Smooth Angle is player 1 only.** The 1993 hook checks the player-1 object
+  (`0xA612`) and the 16-bit hooks update only the player-1 angle pair
+  (`D07A/D08A`; `D87A/D88A` in MM2). Player 2 keeps the original digital
+  steering.
+- **Smooth Shots is player-1 only in the tested build.** The shell hook handles
+  the first shell table (`0xEDA0`). Player 2's shot direction is not handled by
+  the hook and should be considered unchanged.
+- **Two-player races were not part of the regression tests.** The hooks write
+  only player-1 variables by design, so player 2 is expected to remain on the
+  original behavior, but this has not been live-verified. Do not rely on the
+  analog or Smooth Shots behavior for player 2.
+- **Battle Arena missile hazards are unchanged.** They are a separate scripted
+  projectile system, not the vehicle weapon routine.
 
 ## Legal
 
