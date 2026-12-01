@@ -1,0 +1,32 @@
+# ROM images and game data are not distributed in this repository.
+*.md
+*.gen
+*.smd
+*.bin
+*.zip
+*.7z
+*.rar
+*.state
+*.sav
+*.srm
+
+# Keep documentation Markdown files.
+!README.md
+!docs/**/*.md
+
+# Build output
+build/
+*.o
+*.elf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
