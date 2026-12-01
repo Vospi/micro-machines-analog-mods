@@ -14,6 +14,7 @@ the movement/steering angle, not the artwork.
 |---|---|---|---|
 | Micro Machines (Europe, 1993) | 512 KB | [`micro-machines-1993-smooth-angle.ips`](patches/micro-machines-1993-smooth-angle.ips) | 1 MB |
 | Micro Machines - Military (Europe) (J-Cart) | 1 MB | [`micro-machines-military-smooth-angle.ips`](patches/micro-machines-military-smooth-angle.ips) | 1 MB |
+| Micro Machines - Military (Europe) (J-Cart) | 1 MB | [`micro-machines-military-smooth-angle-2p.ips`](patches/micro-machines-military-smooth-angle-2p.ips) | 1 MB |
 | Micro Machines - Military (Europe) (J-Cart) | 1 MB | [`micro-machines-military-smooth-angle-smooth-shots.ips`](patches/micro-machines-military-smooth-angle-smooth-shots.ips) | 1 MB |
 | Micro Machines - Turbo Tournament 96 (Europe) (Rev 1) (J-Cart) | 1 MB | [`micro-machines-tt96-rev1-smooth-angle.ips`](patches/micro-machines-tt96-rev1-smooth-angle.ips) | 1 MB |
 | Micro Machines 2 - Turbo Tournament (Europe) (J-Cart) | 1 MB | [`micro-machines-2-jcart-smooth-angle.ips`](patches/micro-machines-2-jcart-smooth-angle.ips) | 2 MB |
@@ -37,6 +38,9 @@ movement and steering while the original 32-direction sprite is preserved.
 
 - In single-player, the mod applies to the player car. Two-player behavior is
   version-specific; see [Known limitations](#known-limitations).
+- The Military **Smooth Angle 2P** variant adds a second analog channel for
+  player 2. Both players can use an XE-1AP; the P1-only Military patch remains
+  available if you do not need 2P analog steering.
 - A standard 3-button pad still works. Without an XE-1AP the game uses its
   original digital controls; the analog smoothing is simply not active.
 - Gas, brake, weapons and menus are unchanged.
@@ -155,11 +159,11 @@ and keeps the original digital steering as a fallback.
   2P test confirmed this: XE-1AP input changed `A656` and left `A740`
   unchanged. P1 keeps the original digital steering in 2P. This is a known 2P
   limitation/bug of the 1993 port.
-- **Military 2P live test:** P1's steering uses `D07A/D08A` (plus dedicated
-  values at `D058/D066`); P2 has a separate pair, `D056/D068`. The Military
-  Smooth Angle hook writes only `D07A/D08A`, so P1 is modded and P2 keeps the
-  original digital steering. Confirmed in a real 2P race (two tanks, LAPS 3)
-  started from the 2 Player menu.
+- **Military 2P:** The P1-only patch writes `D07A/D08A`. The new
+  **Smooth Angle 2P** variant adds a second hook that reads the second XE-1AP
+  and writes the second car's 10-bit angle (`D07C/D08C`). Live test in a real
+  2P race: port 0 XE changed `D07A`, port 1 XE changed `D08C`, and both tanks
+  responded; the game did not crash. The P1-only patch remains for 1P use.
 - **TT96/MM2** use the same style of P1 angle hook (`D07A/D08A`; MM2
   `D87A/D88A`) but have not been live-tested in 2P. P2 is expected to keep the
   original digital steering.

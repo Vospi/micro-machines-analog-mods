@@ -110,13 +110,21 @@ Separate input tests gave:
 | P2 right (port 0) | `0xB502` | `0x0002` | `0x0700` | `0x0800` |
 
 P1 also has dedicated per-player values at `D058/D066`; P2 has `D056/D068`.
-The Military Smooth Angle hook writes **only** `D07A/D08A`. It never writes
-`D056/D068`, so P2's dedicated steering values are not produced by the mod.
-With an XE-1AP on the mod's input port, the `D07A` value moved through
-`0x9101 -> 0x1501 -> 0xC300 -> 0x5B01 -> 0x0502` as the stick moved, while
-P2's separate pair stayed on its pad-driven values. Conclusion: in Military
-2P, P1 is the modded car and P2 keeps the original digital steering. This is
-the expected "player 1 only" behavior, unlike the 1993 port.
+The P1-only Military patch writes **only** `D07A/D08A`.
+
+The **Smooth Angle 2P** variant adds a second hook at `0x0E4300`. It reads the
+second XE-1AP (`A10007/A10005`) and writes the second car's 10-bit angle
+(`D07C/D08C`). A clean 2P test with both ports set to XE-1AP gave:
+
+| Input | `D07A` | `D08C` | Result |
+|---|---|---|---|
+| port 0 left | `0x1C03` | `0x1C00` | first tank turns |
+| port 0 right | `0xE300` | `0x1D00` | first tank turns |
+| port 1 left | `0x0000` | `0x4001` | second tank turns |
+| port 1 right | `0x0000` | `0x0400` | second tank turns |
+
+The two channels are independent, both tanks respond, and the game does not
+crash. This is the tested 2P build. The P1-only patch remains for 1P use.
 
 ## Notes
 
