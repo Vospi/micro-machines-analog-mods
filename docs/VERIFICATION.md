@@ -94,6 +94,30 @@ therefore not modded in 2P; the 1993 port currently modifies P2 (and the
 hook's input source is the P1 controller port). In single-player the same
 object `0xA612` is the player car, which is why the mod works there.
 
+### Two-player test (Military Smooth Angle)
+
+A real 2P race was started in Micro Machines - Military (Europe) (J-Cart):
+`2 Player -> Single Race -> two drivers -> Funny Farm`. The race shows two
+tanks and the LAPS counter, so it is a genuine 2P race, not the attract demo.
+
+Separate input tests gave:
+
+| Input | `D07A` | `D08A` | `D056` | `D068` |
+|---|---|---|---|---|
+| P1 left (port 1) | `0x0002` | `0x4B01` | `0x0000` | `0x0000` |
+| P1 right (port 1) | `0xEC02` | `0x9101` | `0x0000` | `0x0000` |
+| P2 left (port 0) | `0x6D02` | `0xAC01` | `0x1900` | `0x1800` |
+| P2 right (port 0) | `0xB502` | `0x0002` | `0x0700` | `0x0800` |
+
+P1 also has dedicated per-player values at `D058/D066`; P2 has `D056/D068`.
+The Military Smooth Angle hook writes **only** `D07A/D08A`. It never writes
+`D056/D068`, so P2's dedicated steering values are not produced by the mod.
+With an XE-1AP on the mod's input port, the `D07A` value moved through
+`0x9101 -> 0x1501 -> 0xC300 -> 0x5B01 -> 0x0502` as the stick moved, while
+P2's separate pair stayed on its pad-driven values. Conclusion: in Military
+2P, P1 is the modded car and P2 keeps the original digital steering. This is
+the expected "player 1 only" behavior, unlike the 1993 port.
+
 ## Notes
 
 - The car sprite remains 32-direction. The patches change the movement angle,

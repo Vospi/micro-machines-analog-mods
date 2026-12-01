@@ -155,8 +155,13 @@ and keeps the original digital steering as a fallback.
   2P test confirmed this: XE-1AP input changed `A656` and left `A740`
   unchanged. P1 keeps the original digital steering in 2P. This is a known 2P
   limitation/bug of the 1993 port.
-- **Military/TT96/MM2 Smooth Angle ports** update `D07A/D08A` (the P1 angle
-  pair) and have not been live-tested in a 2P race. P2 is expected to keep the
+- **Military 2P live test:** P1's steering uses `D07A/D08A` (plus dedicated
+  values at `D058/D066`); P2 has a separate pair, `D056/D068`. The Military
+  Smooth Angle hook writes only `D07A/D08A`, so P1 is modded and P2 keeps the
+  original digital steering. Confirmed in a real 2P race (two tanks, LAPS 3)
+  started from the 2 Player menu.
+- **TT96/MM2** use the same style of P1 angle hook (`D07A/D08A`; MM2
+  `D87A/D88A`) but have not been live-tested in 2P. P2 is expected to keep the
   original digital steering.
 - **Smooth Shots is player-1 only in the tested build.** The shell hook handles
   the first shell table (`0xEDA0`). Player 2's shot direction is not handled by
