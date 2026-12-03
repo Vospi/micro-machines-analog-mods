@@ -17,18 +17,13 @@ the movement/steering angle, not the artwork.
 
 ## Patches
 
-| Game | Original ROM | Patch | Output |
-|---|---|---|---|
-| Micro Machines (Europe, 1993) | 512 KB | [`micro-machines-1993-smooth-angle.ips`](patches/micro-machines-1993-smooth-angle.ips) | 1 MB |
-| Micro Machines (Europe, 1993) | 512 KB | [`micro-machines-1993-smooth-angle-2p.ips`](patches/micro-machines-1993-smooth-angle-2p.ips) | 1 MB |
-| Micro Machines - Military (Europe) (J-Cart) | 1 MB | [`micro-machines-military-smooth-angle.ips`](patches/micro-machines-military-smooth-angle.ips) | 1 MB |
-| Micro Machines - Military (Europe) (J-Cart) | 1 MB | [`micro-machines-military-smooth-angle-2p.ips`](patches/micro-machines-military-smooth-angle-2p.ips) | 1 MB |
-| Micro Machines - Military (Europe) (J-Cart) | 1 MB | [`micro-machines-military-smooth-angle-smooth-shots.ips`](patches/micro-machines-military-smooth-angle-smooth-shots.ips) | 1 MB |
-| Micro Machines - Military (Europe) (J-Cart) | 1 MB | [`micro-machines-military-smooth-angle-smooth-shots-2p.ips`](patches/micro-machines-military-smooth-angle-smooth-shots-2p.ips) | 1 MB |
-| Micro Machines - Turbo Tournament 96 (Europe) (Rev 1) (J-Cart) | 1 MB | [`micro-machines-tt96-rev1-smooth-angle.ips`](patches/micro-machines-tt96-rev1-smooth-angle.ips) | 1 MB |
-| Micro Machines - Turbo Tournament 96 (Europe) (Rev 1) (J-Cart) | 1 MB | [`micro-machines-tt96-rev1-smooth-angle-2p.ips`](patches/micro-machines-tt96-rev1-smooth-angle-2p.ips) | 1 MB |
-| Micro Machines 2 - Turbo Tournament (Europe) (J-Cart) | 1 MB | [`micro-machines-2-jcart-smooth-angle.ips`](patches/micro-machines-2-jcart-smooth-angle.ips) | 2 MB |
-| Micro Machines 2 - Turbo Tournament (Europe) (J-Cart) | 1 MB | [`micro-machines-2-jcart-smooth-angle-2p.ips`](patches/micro-machines-2-jcart-smooth-angle-2p.ips) | 2 MB |
+| Game | Mod | Original ROM | 1P patch | 2P patch | Output |
+|---|---|---|---|---|---|
+| Micro Machines (Europe, 1993) | Smooth Angle | 512 KB | [1P .ips](patches/micro-machines-1993-smooth-angle.ips) | [2P .ips](patches/micro-machines-1993-smooth-angle-2p.ips) | 1 MB |
+| Micro Machines - Military (Europe) (J-Cart) | Smooth Angle | 1 MB | [1P .ips](patches/micro-machines-military-smooth-angle.ips) | [2P .ips](patches/micro-machines-military-smooth-angle-2p.ips) | 1 MB |
+| Micro Machines - Military (Europe) (J-Cart) | Smooth Angle + Smooth Shots | 1 MB | [1P .ips](patches/micro-machines-military-smooth-angle-smooth-shots.ips) | [2P .ips](patches/micro-machines-military-smooth-angle-smooth-shots-2p.ips) | 1 MB |
+| Micro Machines - Turbo Tournament 96 (Europe) (Rev 1) (J-Cart) | Smooth Angle | 1 MB | [1P .ips](patches/micro-machines-tt96-rev1-smooth-angle.ips) | [2P .ips](patches/micro-machines-tt96-rev1-smooth-angle-2p.ips) | 1 MB |
+| Micro Machines 2 - Turbo Tournament (Europe) (J-Cart) | Smooth Angle | 1 MB | [1P .ips](patches/micro-machines-2-jcart-smooth-angle.ips) | [2P .ips](patches/micro-machines-2-jcart-smooth-angle-2p.ips) | 2 MB |
 
 Use only the exact ROM revisions listed above. The patches check the original
 file size and are intended for the CRC32/SHA-256 values in
