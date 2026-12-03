@@ -12,7 +12,8 @@ the movement/steering angle, not the artwork.
 > Use the **2P** patch for two-player races. For the single-player campaign,
 > use the **1P** patch: with the 2P patch, an XE-1AP on the second port can
 > take over one computer opponent. Keep both patched ROMs if you play both
-> modes.
+> modes, or unplug the second XE-1AP (or set that port to a standard pad) when
+> playing alone.
 
 ## Patches
 
