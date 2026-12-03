@@ -8,6 +8,12 @@ instead of the original 32-direction muzzle table.
 The car sprite still uses the original 32-direction frames. The patches change
 the movement/steering angle, not the artwork.
 
+> **1P or 2P?**
+> Use the **2P** patch for two-player races. For the single-player campaign,
+> use the **1P** patch: with the 2P patch, an XE-1AP on the second port can
+> take over one computer opponent. Keep both patched ROMs if you play both
+> modes.
+
 ## Patches
 
 | Game | Original ROM | Patch | Output |
